@@ -362,13 +362,17 @@ class MainMenuState extends MusicBeatState
 
     // This has to come AFTER!
     initLeftWatermarkText();
+
+    #if sys
+    if (funkin.util.logging.CrashHandler.crashCounter != 0) funkin.util.logging.CrashHandler.crashCounter = 0;
+    #end
   }
 
   function initLeftWatermarkText():Void
   {
     if (leftWatermarkText == null) return;
 
-    leftWatermarkText.text = '${Constants.VERSION} Preview #4';
+    leftWatermarkText.text = '${Constants.VERSION} Preview #5';
 
     #if FEATURE_NEWGROUNDS
     if (NewgroundsClient.instance.isLoggedIn())
@@ -379,7 +383,7 @@ class MainMenuState extends MusicBeatState
 
     if (rightWatermarkText == null) return;
 
-    rightWatermarkText.text += 'Public Playtest Build (v0.9 Feature Preview #4)';
+    rightWatermarkText.text += 'Public Playtest Build (v0.9 Feature Preview #5)';
   }
 
   function playMenuMusic():Void

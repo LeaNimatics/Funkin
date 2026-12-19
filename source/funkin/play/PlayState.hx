@@ -4577,4 +4577,11 @@ class PlayState extends MusicBeatSubState
 
     resyncVocals();
   }
+
+  #if MOD_COMPAT
+  /**
+   * @deprecated GameplayStateMachine now ensures cutscenes pause properly, you don't need to set this.
+   */
+  public var legacyCutscenePlaying:Bool = false;
+  #end
 }
